@@ -136,3 +136,18 @@
     width: 4rem;
     height: 3rem;
 }
+
+.notFound {
+    width: 100%;
+    height: 100%;
+
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.notFound img {
+    margin-left: 2.75rem;
+}

@@ -1,11 +1,11 @@
 import Painel from './components/Painel'
 
 function App() {
-  return (
-    <>
-      <Painel />
-    </>
-  )
+    return (
+        <>
+            <Painel />
+        </>
+    )
 }
 
 export default App
