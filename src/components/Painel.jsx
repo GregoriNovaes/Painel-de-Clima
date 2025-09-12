@@ -1,22 +1,48 @@
-import { useEffect, useState } from "react"
+import { useState, useEffect } from "react"
 import "../css/Painel.css"
 
 function Painel() {
     const [city, setCity] = useState("")
     const [weather, setWeather] = useState({})
+    const [imagem, setImagem] = useState("/assets/")
 
     const searchCityWeather = async () => {
         const fullAPI = `${import.meta.env.VITE_API_URL}q=${city}&appid=${import.meta.env.VITE_API_KEY}&lang=pt_br&units=metric`
 
         try {
             const response = await fetch(fullAPI)
-            const data = await response.json()
+            let data = await response.json()
+
+            if (data.cod > 201) {
+                data = {};
+            }
 
             setWeather(data)
         }  catch (error) {
-            console.log(error)
+            setWeather({})
         }
     }
+
+    useEffect(() => {
+        if (Object.keys(weather).length > 0) {
+            const description = weather.weather[0].description
+
+            if (description.includes("limpo")) {
+                setImagem("/assets/Sun.svg")
+            } else if (description.includes("algumas")) {
+                setImagem("/assets/Partly-Cloudy-Day.svg")
+            } else if (description.includes("nublado")) {
+                setImagem("/assets/Clouds.svg")
+            } else if (description.includes("neve")) {
+                setImagem("/assets/Snow.svg")
+            } else if (description.includes("chuva")) {
+                setImagem("/assets/Rain.svg")
+            } else if (description.includes("trovoada")) {
+                setImagem("/assets/Storm.svg")
+            }
+        }
+
+    }, [weather])
 
     return (
         <div className="container">
@@ -27,7 +53,7 @@ function Painel() {
             </div>
 
             <div className="search">
-                <input type="text" name="city" id="city" onChange={(e) => setCity(e.target.value)} placeholder="Buscar por cidade"/>
+                <input type="text" name="city" id="city" onChange={(e) => setCity(e.target.value)} onKeyDown={(t) => {if (t.key === "Enter") searchCityWeather()}} placeholder="Buscar por cidade"/>
                 <button type="button" onClick={searchCityWeather}></button>
             </div>
             
@@ -39,7 +65,7 @@ function Painel() {
 
                             <div className="separator">
                                 <div className="climate">
-                                    <img src="/assets/Sun.svg" alt="" />
+                                    <img src={imagem} alt="Clima atual" />
                                     <p>{weather.weather[0].description}</p>
                                 </div>
 
